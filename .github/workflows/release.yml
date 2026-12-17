@@ -13,11 +13,12 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-
-      - uses: android-actions/setup-android@v3
-
       - name: SDK and NDK
-        run: sdkmanager "platforms;android-33" "build-tools;33.0.1" "ndk;21.4.7075529" "cmake;3.10.2.4988404"
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | $SDKM --licenses > /dev/null || true
+          $SDKM "platforms;android-33" "build-tools;33.0.1" "ndk;21.4.7075529" "cmake;3.10.2.4988404"
+          
 
       - name: Keys
         run: |
